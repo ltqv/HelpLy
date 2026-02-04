@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+                                 http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
+             version="2.2">
+
+    <persistence-unit name="OE_PU">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Entity -->
+        <class>entity.User</class>
+        <class>entity.Video</class>
+        <class>entity.Favorite</class>
+        <class>entity.Share</class>
+
+        <properties>
+
+            <!-- SQL SERVER CONFIG -->
+            <property name="javax.persistence.jdbc.driver" value="com.microsoft.sqlserver.jdbc.SQLServerDriver" />
+            <property name="javax.persistence.jdbc.url" value="jdbc:sqlserver://localhost:1444;databaseName=PolyOE5;encrypt=true;trustServerCertificate=true;sendStringParametersAsUnicode=true" />
+            <property name="javax.persistence.jdbc.user" value="sa" />
+            <property name="javax.persistence.jdbc.password" value="Vinhledz7479@1234" />
+
+            <!-- HIBERNATE CONFIG -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServer2012Dialect"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.hbm2ddl.auto" value="none" />
+            <property name="hibernate.current_session_context_class" value="thread"/>
+
+            <!-- UTF-8 FIX -->
+            <property name="hibernate.connection.useUnicode" value="true"/>
+            <property name="hibernate.connection.characterEncoding" value="UTF-8"/>
+
+        </properties>
+    </persistence-unit>
+
+</persistence>
